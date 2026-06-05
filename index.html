@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Cones Factory — Growth Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --paper:#f4efe6;--warm:#efe7d6;--dark:#e8dec9;
+  --ink:#1a1a1a;--muted:#6e665a;--line:rgba(42,37,32,.13);
+  --burn:#b5421c;--green:#2d6a4f;--green-b:#e8f4ee;
+  --amber:#92610f;--amber-b:#fdf3d7;--red:#8c2f12;--red-b:#fde8e4;
+  --blue:#1a4a7a;--blue-b:#e4edf8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Inter Tight",sans-serif;font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 6% 10%,rgba(181,66,28,.04) 0%,transparent 40%),
+    radial-gradient(circle at 92% 90%,rgba(60,74,45,.05) 0%,transparent 40%);
+}
+.deck{max-width:1140px;margin:0 auto;padding:0 40px 80px;}
+.slide{min-height:100vh;padding:68px 0 80px;border-bottom:1px solid var(--line);position:relative;}
+.slide:last-child{border-bottom:none;min-height:auto;}
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--burn);margin-bottom:12px;}
+.title{font-family:"Fraunces",serif;font-size:clamp(24px,3vw,42px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin-bottom:14px;}
+.title em{font-style:italic;color:var(--burn);}
+.display{font-family:"Fraunces",serif;font-size:clamp(36px,5vw,64px);line-height:1.06;letter-spacing:-.025em;font-weight:900;}
+.display em{font-style:italic;color:var(--burn);}
+.lead{font-size:15.5px;line-height:1.7;color:#2a2520;max-width:80ch;}
+h4{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+p{margin-bottom:10px;}
+a{color:var(--burn);text-underline-offset:2px;}
+.rule{height:1px;background:var(--line);margin:18px 0;}
+.ornament{display:flex;align-items:center;gap:14px;margin:28px 0;}
+.ornament .line{flex:1;height:1px;background:var(--line);}
+.ornament span{font-size:10px;color:var(--muted);letter-spacing:.1em;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.stat .label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.stat .val{font-family:"Fraunces",serif;font-size:clamp(22px,2.6vw,36px);line-height:1;font-weight:700;margin-bottom:5px;}
+.stat .val em{font-style:italic;color:var(--burn);}
+.stat .cap{font-size:12px;color:var(--muted);}
+.card{background:var(--warm);border:1px solid var(--line);border-radius:3px;padding:20px;}
+.card .sub{font-family:"Fraunces",serif;font-size:16px;font-weight:600;margin-bottom:6px;}
+.card-g{border-left:3px solid var(--green);background:var(--green-b);}
+.card-a{border-left:3px solid var(--amber);background:var(--amber-b);}
+.callout{background:var(--warm);border-left:3px solid var(--burn);padding:14px 18px;border-radius:0 3px 3px 0;margin:16px 0;font-size:14px;}
+.callout p{margin-bottom:0;}
+.callout.g{border-color:var(--green);background:var(--green-b);}
+.callout.b{border-color:var(--blue);background:var(--blue-b);}
+.pill{display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+.pill-g{background:var(--green-b);color:var(--green);}
+.pill-a{background:var(--amber-b);color:var(--amber);}
+.pill-r{background:var(--red-b);color:var(--red);}
+.pill-b{background:var(--blue-b);color:var(--blue);}
+.pill-x{background:var(--dark);color:var(--muted);}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+thead th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 11px;border-bottom:2px solid var(--line);background:var(--dark);text-align:left;}
+th.r{text-align:right;}
+td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.r{text-align:right;font-family:"JetBrains Mono",monospace;font-size:12px;}
+td.c{text-align:center;}
+td.m{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);}
+td.g{color:var(--green);font-weight:600;}
+td.a{color:var(--amber);font-weight:600;}
+td.rd{color:var(--red);font-weight:600;}
+td.b{font-weight:600;}
+tr.alt{background:rgba(42,37,32,.024);}
+tr.sub{background:var(--dark);font-weight:700;}
+tr.sub td{border-top:2px solid var(--line);}
+tr.grand td{background:#1a1a1a;color:#fff;font-weight:700;font-family:"JetBrains Mono",monospace;}
+.budget-bar{background:#1a1a1a;color:#fff;border-radius:4px;padding:24px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:16px 0;}
+.budget-bar .bl{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.budget-bar .bv{font-family:"Fraunces",serif;font-size:28px;font-weight:700;}
+.budget-bar .bs{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:3px;}
+.tier-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0;}
+.tc{background:var(--warm);border:1px solid var(--line);border-radius:3px;padding:16px;}
+.tc .tl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.tc .tr{font-family:"Fraunces",serif;font-size:14px;font-weight:600;margin-bottom:7px;}
+.tc .tc2{font-size:19px;font-weight:700;color:var(--burn);margin-bottom:3px;}
+.tc .tn{font-size:12px;color:var(--muted);line-height:1.55;}
+.tl-block{border-left:2px solid var(--line);padding-left:26px;margin:20px 0;}
+.tl-item{position:relative;margin-bottom:24px;}
+.tl-item::before{content:'';position:absolute;left:-34px;top:5px;width:8px;height:8px;background:var(--burn);border-radius:50%;}
+.tw{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--burn);margin-bottom:5px;}
+.cover-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);}
+.cover-meta .cl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.cover-meta .cv{font-size:14px;font-weight:600;}
+.sec-hdr{display:flex;gap:16px;align-items:baseline;margin-bottom:28px;}
+.sec-num{font-family:"Fraunces",serif;font-size:56px;line-height:1;color:var(--dark);font-weight:900;flex-shrink:0;}
+.fn{font-size:11.5px;color:var(--muted);margin-top:18px;padding-top:14px;border-top:1px solid var(--line);line-height:1.7;}
+@media print{.slide{min-height:auto;padding:44px 0 52px;}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- COVER -->
+<section class="slide" style="padding-top:76px;">
+  <div class="eyebrow">Amazon US · Growth &amp; Execution Plan · June 2026</div>
+  <h1 class="display" style="margin-bottom:14px;">The Cones Factory<br/><em>Growth Plan</em></h1>
+  <p class="lead" style="max-width:58ch;">Strategy and financials in one document. One budget, one projection table, one execution calendar.</p>
+  <div class="cover-meta">
+    <div><div class="cl">Prepared for</div><div class="cv">The Cones Factory · Eshan Sett</div></div>
+    <div><div class="cl">Agency</div><div class="cv">AMZ One Step Ltd.</div></div>
+    <div><div class="cl">Marketplace</div><div class="cv">Amazon US (FBA)</div></div>
+  </div>
+</section>
+
+<!-- 01 SITUATION -->
+<section class="slide">
+  <div class="sec-hdr">
+    <div class="sec-num">01</div>
+    <div>
+      <div class="eyebrow">Situation</div>
+      <h2 class="title">What's blocked. <em>What's open.</em></h2>
+    </div>
+  </div>
+  <p class="lead" style="margin-bottom:22px;">Amazon, Google, and Meta do not allow paid advertising for pre-rolled cones. This applies to every brand in the category — RAW, Zig-Zag, OCB included. The playing field is level.</p>
+  <table>
+    <thead><tr><th>Channel</th><th>Status</th><th>Our use</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Amazon PPC / Google Ads / Meta Ads / TikTok Ads</strong></td><td><span class="pill pill-r">Blocked — all four</span></td><td>Not available to anyone in this category</td></tr>
+      <tr class="alt"><td><strong>YouTube creator partnerships</strong></td><td><span class="pill pill-g">Open</span></td><td>Core traffic driver. Single review video = 6–18 months trailing traffic.</td></tr>
+      <tr><td><strong>Instagram / TikTok organic creator content</strong></td><td><span class="pill pill-g">Open</span></td><td>Gifting + paid partnership, FTC disclosed</td></tr>
+      <tr class="alt"><td><strong>Pinterest organic</strong></td><td><span class="pill pill-g">Open</span></td><td>Product and lifestyle content linked to Amazon via Attribution tags</td></tr>
+      <tr><td><strong>Reddit organic</strong></td><td><span class="pill pill-g">Open</span></td><td>Resource content contribution — no brand promotion</td></tr>
+      <tr class="alt"><td><strong>Amazon Vine</strong></td><td><span class="pill pill-g">Open</span></td><td>Review acceleration — enrolled on all 4 parents</td></tr>
+      <tr><td><strong>Amazon Coupons / Subscribe &amp; Save / Brand Tailored</strong></td><td><span class="pill pill-g">Open</span></td><td>On-Amazon conversion and repeat-purchase stack</td></tr>
+      <tr class="alt"><td><strong>Amazon Posts</strong></td><td><span class="pill pill-x">Discontinued Jul 2025</span></td><td>No longer available</td></tr>
+    </tbody>
+  </table>
+  <div class="rule" style="margin-top:28px;"></div>
+  <p style="font-size:14px;"><strong>Account foundation: complete.</strong> All 44 SKUs have had listing copy, backend search terms, A+ content, Brand Story, and variation structure reviewed and corrected. Repricing across all SKUs has been executed. Subscribe &amp; Save is enrolled at 5% across all SKUs.</p>
+</section>
+
+<!-- 02 VINE -->
+<section class="slide">
+  <div class="sec-hdr">
+    <div class="sec-num">02</div>
+    <div>
+      <div class="eyebrow">Track 02 — Months 1–6</div>
+      <h2 class="title">Reviews — <em>Vine first, organic follows.</em></h2>
+    </div>
+  </div>
+  <p class="lead" style="margin-bottom:22px;">Vine is the only Amazon-sanctioned review acceleration available. 30 units per parent, 4 parents = 120 total. Two already enrolled. Two to enroll in Week 1.</p>
+  <table>
+    <thead><tr><th>Parent ASIN</th><th>Family</th><th>Status</th><th class="r">Units</th><th class="r">Expected reviews</th><th class="r">Cost</th></tr></thead>
+    <tbody>
+      <tr><td class="m">B0GXC7N5JP</td><td>Assorted Box</td><td><span class="pill pill-g">Enrolled</span></td><td class="r">30</td><td class="r">22–28</td><td class="r">Paid</td></tr>
+      <tr class="alt"><td class="m">B0GXC3V9GK</td><td>Glass Tip</td><td><span class="pill pill-g">Enrolled</span></td><td class="r">30</td><td class="r">22–28</td><td class="r">Paid</td></tr>
+      <tr><td class="m">B0H1DMD8DH</td><td>Flavor Big Pack</td><td><span class="pill pill-a">Enroll Week 1</span></td><td class="r">30</td><td class="r">22–28</td><td class="r">$200</td></tr>
+      <tr class="alt"><td class="m">B0H2BMT2WK</td><td>Unflavor Big Pack</td><td><span class="pill pill-a">Enroll Week 1</span></td><td class="r">30</td><td class="r">22–28</td><td class="r">$200</td></tr>
+      <tr class="sub"><td colspan="3"><strong>Total</strong></td><td class="r">120</td><td class="r">88–112 reviews</td><td class="r">$400 remaining</td></tr>
+    </tbody>
+  </table>
+  <div class="g2" style="margin-top:20px;">
+    <div class="callout g" style="margin:0;">
+      <p><strong>Vine units ≠ revenue.</strong> The 60 units going to reviewers are a cost — they don't count in the projections. What they produce is 50–80 reviews by end of Month 2, which lifts CVR from ~2% to 4–5%. Same 300 sessions: at 2% = 6 sales, at 5% = 15 sales. That is the mechanism behind the Month 2–3 revenue step-up.</p>
+    </div>
+    <div>
+      <h4>Additional review acceleration</h4>
+      <div class="rule"></div>
+      <ul style="font-size:13.5px;padding-left:18px;line-height:2;">
+        <li><strong>Request-a-Review automation</strong> — Day 5–30 post-delivery, every order. Amazon-approved. Lifts natural review rate from ~3% to 8–12%.</li>
+        <li><strong>Packaging insert</strong> — thanks buyer, links to theconesfactory.com cone guide. No review solicitation. ToS-compliant.</li>
+        <li><strong>Brand Tailored Promotions (Month 3+)</strong> — email to past viewers with 15% discount. Buyers who repurchase and review compound the base.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 CREATOR PROGRAM -->
+<section class="slide">
+  <div class="sec-hdr">
+    <div class="sec-num">03</div>
+    <div>
+      <div class="eyebrow">Track 03 — Months 1–12, continuous</div>
+      <h2 class="title">Creator program — <em>the primary traffic engine.</em></h2>
+    </div>
+  </div>
+  <p class="lead" style="margin-bottom:22px;">12–18 creators activated per month across four tiers. All rates are benchmarked against published 2025–2026 data for the cannabis-adjacent niche.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:13%;">Tier</th>
+        <th style="width:14%;">Reach</th>
+        <th style="width:14%;">Count/month</th>
+        <th>What we send</th>
+        <th style="width:14%;">Gift cost (COGS)</th>
+        <th style="width:12%;">Cash fee</th>
+        <th style="width:13%;">Total/month</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Nano</strong></td>
+        <td>1K–10K followers</td>
+        <td>10 creators</td>
+        <td>1 × 84mm Unrefined Brown 50-pack (HPL-FG-22079, COGS $2.04) + $8 shipping = $10.04 per creator. No cash fee.</td>
+        <td class="r">$10.04 × 10<br/><strong>= $100</strong></td>
+        <td class="r">$0</td>
+        <td class="r b">~$100</td>
+      </tr>
+      <tr class="alt">
+        <td><strong>Micro</strong></td>
+        <td>10K–100K followers</td>
+        <td>4–6 creators</td>
+        <td>3 × 50-pack variety: Unrefined Brown (HPL-FG-22079, $2.04) + Organic Hemp (HPL-FG-22041, $2.08) + French White (HPL-FG-22080, $2.02) = $6.14 COGS + $10 shipping = $16.14 product cost. Cash fee $100–$300/creator.</td>
+        <td class="r">$16.14 × 4–6<br/><strong>= $65–$97</strong></td>
+        <td class="r">$100–$300<br/>per creator</td>
+        <td class="r b">$465–$1,897</td>
+      </tr>
+      <tr>
+        <td><strong>Mid-tier</strong></td>
+        <td>100K–500K followers<br/>(target 100K–250K)</td>
+        <td>1 every 2 months<br/>= 0.5/mo blended</td>
+        <td>6 × 50-pack variety (COGS $12.24) + $15 shipping = $27.24 product cost. Cash fee $500–$2,000.</td>
+        <td class="r">$27.24 × 0.5<br/><strong>= ~$14</strong></td>
+        <td class="r">$500–$2,000<br/>blended ~$625/mo</td>
+        <td class="r b">~$639</td>
+      </tr>
+      <tr class="alt">
+        <td><strong>YouTube</strong></td>
+        <td>5K–100K subscribers</td>
+        <td>2–3 reviews</td>
+        <td>4 × 50-pack variety (COGS $8.16) + 1 × Glass Tip 150-pack (HPL-FG-23005, COGS $20.86) + $18 shipping = $47.02 product cost. Cash fee $150–$400/review. Single video = 6–18 months trailing traffic.</td>
+        <td class="r">$47.02 × 2–3<br/><strong>= $94–$141</strong></td>
+        <td class="r">$150–$400<br/>per review</td>
+        <td class="r b">$394–$1,341</td>
+      </tr>
+      <tr class="sub">
+        <td colspan="6"><strong>Total monthly range — all four tiers combined</strong></td>
+        <td class="r"><strong>$1,598–$3,977</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="background:var(--dark);border-radius:3px;padding:18px 22px;margin:16px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Month 1 budget</div>
+      <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;">$1,500</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">Mid-tier not yet active. 4 micro + 2 YouTube slots. Nano at full pace.</div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Month 2+ budget</div>
+      <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;">$2,500</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">All tiers active. Typical month midpoint ~$2,787; budget set at $2,500 with overage absorbed or carried to next month.</div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">COGS basis</div>
+      <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;">Actual</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">Gift costs derived from Total COGS (USD) × pack size per Amazon_SKU_COGS.xlsx. Not estimates.</div>
+    </div>
+  </div>
+
+  <div class="rule" style="margin-top:22px;"></div>
+  <h4>Named targets — working list</h4>
+  <div class="g2" style="margin-top:12px;">
+    <div>
+      <p style="font-size:12.5px;font-weight:600;margin-bottom:6px;">YouTube — review channels</p>
+      <ul style="font-size:13px;padding-left:16px;line-height:2;">
+        <li><a href="https://www.youtube.com/@CustomGrow420" target="_blank">CustomGrow420</a> — 1.7M subs, accessory reviews</li>
+        <li><a href="https://www.youtube.com/@PsychedSubstance" target="_blank">PsychedSubstance</a> — 1.4M subs, product reviews</li>
+        <li><a href="https://www.youtube.com/@MrCanucksGrow" target="_blank">Mr Canucks Grow</a> — 220K subs, gear reviews</li>
+        <li>50+ active mid-tier channels reviewing cones monthly</li>
+      </ul>
+      <p style="font-size:12.5px;font-weight:600;margin:12px 0 6px;">Reddit — organic resource contribution</p>
+      <ul style="font-size:13px;padding-left:16px;line-height:2;">
+        <li><a href="https://reddit.com/r/trees" target="_blank">r/trees</a> — 2.3M members</li>
+        <li><a href="https://reddit.com/r/saplings" target="_blank">r/saplings</a> — 750K, beginner-focused</li>
+        <li><a href="https://reddit.com/r/AskTrees" target="_blank">r/AskTrees</a> — Q&amp;A, high intent</li>
+        <li><a href="https://reddit.com/r/ArtOfRolling" target="_blank">r/ArtOfRolling</a> — directly relevant</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size:12.5px;font-weight:600;margin-bottom:6px;">Instagram — discovery hashtags</p>
+      <ul style="font-size:13px;padding-left:16px;line-height:2;">
+        <li><a href="https://instagram.com/explore/tags/prerolledcones" target="_blank">#prerolledcones</a> — 80K+ posts</li>
+        <li><a href="https://instagram.com/explore/tags/rollingpapers" target="_blank">#rollingpapers</a> — 220K+ posts</li>
+        <li><a href="https://instagram.com/explore/tags/smokesesh" target="_blank">#smokesesh</a> — 4.1M posts</li>
+        <li><a href="https://instagram.com/explore/tags/cannabiscommunity" target="_blank">#cannabiscommunity</a> — 21M+ posts</li>
+      </ul>
+      <p style="font-size:12.5px;font-weight:600;margin:12px 0 6px;">TikTok — creator pools</p>
+      <ul style="font-size:13px;padding-left:16px;line-height:2;">
+        <li><a href="https://tiktok.com/tag/rollingpapers" target="_blank">#rollingpapers</a> — millions of views</li>
+        <li><a href="https://tiktok.com/tag/prerolledcones" target="_blank">#prerolledcones</a> — high intent</li>
+        <li><a href="https://tiktok.com/tag/stonertok" target="_blank">#stonertok</a> — large nano pool</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout b" style="margin-top:16px;">
+    <p>Every external link to Amazon uses Amazon Attribution tracking. This shows us which channel converts, and triggers the <strong>Brand Referral Bonus</strong> — Amazon returns ~10% of attributed sale value to our account.</p>
+  </div>
+</section>
+
+<!-- 04 ON-AMAZON STACK -->
+<section class="slide">
+  <div class="sec-hdr">
+    <div class="sec-num">04</div>
+    <div>
+      <div class="eyebrow">Track 04 — Continuous</div>
+      <h2 class="title">On-Amazon promotional stack — <em>layered as eligibility opens.</em></h2>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th style="width:18%;">Lever</th><th style="width:14%;">When</th><th>What it does</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Coupons</strong></td>
+        <td><span class="pill pill-g">Week 1</span></td>
+        <td>10–15% coupon on all priority SKUs. Green badge shows in search results.</td>
+        <td>+20–35% CTR vs no badge. Always-on.</td>
+      </tr>
+      <tr class="alt">
+        <td><strong>Subscribe &amp; Save</strong></td>
+        <td><span class="pill pill-g">Live</span></td>
+        <td>5% tier across all SKUs — already enrolled.</td>
+        <td>Recurring revenue base. A10 repeat-purchase signal over 90 days.</td>
+      </tr>
+      <tr>
+        <td><strong>Prime Exclusive Discounts</strong></td>
+        <td><span class="pill pill-b">Week 2</span></td>
+        <td>5–15% PED on Prime-eligible SKUs. Strikethrough price.</td>
+        <td>Stacks with coupons. "Limited time deal" framing.</td>
+      </tr>
+      <tr class="alt">
+        <td><strong>Price Discount (strikethrough)</strong></td>
+        <td><span class="pill pill-b">Month 2+</span></td>
+        <td>Reference price set higher; "Lowest price in 30 days" badge once stabilised.</td>
+        <td>Conversion lift for first-time visitors.</td>
+      </tr>
+      <tr>
+        <td><strong>Lightning Deals</strong></td>
+        <td><span class="pill pill-a">Month 3+</span></td>
+        <td>Apply when invited; requires seller feedback &gt; 4.0. 4–6 hour flash deals.</td>
+        <td>Sales velocity spike. Sustained rank lift after deal ends.</td>
+      </tr>
+      <tr class="alt">
+        <td><strong>Brand Tailored Promotions</strong></td>
+        <td><span class="pill pill-a">Month 3+</span></td>
+        <td>All SKUs added. Audience builds over 90 days. Email to past viewers and cart abandoners.</td>
+        <td>High-intent re-engagement of warm audience.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="rule" style="margin-top:22px;"></div>
+  <h4>Owned channel — theconesfactory.com</h4>
+  <div class="tl-block">
+    <div class="tl-item">
+      <div class="tw">Month 1</div>
+      <p style="font-size:13.5px;"><strong>Cone Size &amp; Paper Type Guide</strong> — SEO resource page for long-tail queries ("84mm vs 109mm cones"). Gets cited on Reddit. Every link Amazon-Attribution-tagged.</p>
+      <p style="font-size:13.5px;margin-top:4px;"><strong>Email capture</strong> — 15% Amazon coupon in exchange for email. Builds Brand Tailored audience.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tw">Month 2</div>
+      <p style="font-size:13.5px;"><strong>Pinterest organic</strong> — 5 pins/week (product styling, paper comparisons). All linked to Amazon via Attribution. <em>No cost — handled in-house.</em></p>
+      <p style="font-size:13.5px;margin-top:4px;"><strong>FAQ blog</strong> — 8 articles covering common search queries. SEO indexing by Month 3–4.</p>
+    </div>
+    <div class="tl-item" style="margin-bottom:0;">
+      <div class="tw">Month 3 onwards</div>
+      <p style="font-size:13.5px;"><strong>Weekly email to captured list</strong> — product highlight and educational content. Every link Attribution-tagged. Repeat-buyer flywheel.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 BUDGET -->
+<section class="slide">
+  <div class="sec-hdr">
+    <div class="sec-num">05</div>
+    <div>
+      <div class="eyebrow">Budget</div>
+      <h2 class="title">Monthly spend — <em>every line explained.</em></h2>
+    </div>
+  </div>
+  <p class="lead" style="margin-bottom:22px;">What the brand spends directly, per month. No markup on any line. Every item invoiced separately and reconciled monthly.</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34%;">Line item</th>
+        <th class="r">Mo 1</th><th class="r">Mo 2</th><th class="r">Mo 3</th>
+        <th class="r">Mo 4</th><th class="r">Mo 5</th><th class="r">Mo 6</th>
+        <th class="r">6-mo total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>Vine enrollments</strong><br/>
+          <span style="font-size:11.5px;color:var(--muted);">$200 × 2 remaining parents — one-time cost</span>
+        </td>
+        <td class="r">$400</td><td class="r">—</td><td class="r">—</td>
+        <td class="r">—</td><td class="r">—</td><td class="r">—</td>
+        <td class="r b">$400</td>
+      </tr>
+      <tr class="alt">
+        <td>
+          <strong>Creator program</strong><br/>
+          <span style="font-size:11.5px;color:var(--muted);">All four tiers combined (Nano ~$100 + Micro $465–$1,897 + Mid-tier ~$639 blended + YouTube $394–$1,341). Each tier cost covers both product gifting (COGS + shipping) and cash fees paid to creators. Month 1 lower because mid-tier not yet active.</span>
+        </td>
+        <td class="r">$1,500</td><td class="r">$2,500</td><td class="r">$2,500</td>
+        <td class="r">$2,500</td><td class="r">$2,500</td><td class="r">$2,500</td>
+        <td class="r b">$14,000</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Coupon redemption cost</strong><br/>
+          <span style="font-size:11.5px;color:var(--muted);">The cost of the 10–15% discount itself on priority SKUs. Scales as unit volume builds. Reported against actual redemptions monthly.</span>
+        </td>
+        <td class="r">$80</td><td class="r">$220</td><td class="r">$480</td>
+        <td class="r">$750</td><td class="r">$1,050</td><td class="r">$1,380</td>
+        <td class="r b">$3,960</td>
+      </tr>
+<!--       <tr class="sub">
+        <td><strong>Total monthly spend</strong></td>
+        <td class="r">$1,980</td><td class="r">$2,720</td><td class="r">$2,980</td>
+        <td class="r">$3,250</td><td class="r">$3,550</td><td class="r">$3,880</td>
+        <td class="r">$18,360</td>
+      </tr> -->
+      <tr class="grand">
+        <td>4-month cash runway required</td>
+        <td colspan="6" style="text-align:right;">Mo 1 + Mo 2 + Mo 3 + Mo 4 = $1,980 + $2,720 + $2,980 + $3,250</td>
+        <td class="r">$10,930</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="budget-bar">
+    <div><div class="bl">Month 1</div><div class="bv">$1,980</div><div class="bs">Lower — Vine one-time, creator at startup pace</div></div>
+    <div><div class="bl">Steady-state (Mo 3–6)</div><div class="bv">$2,980–$3,880</div><div class="bs">Creator at full pace + coupon cost scaling with volume</div></div>
+    <div><div class="bl">6-month total</div><div class="bv">$18,360</div><div class="bs">All direct costs. Pinterest handled in-house at no cost.</div></div>
+  </div>
+</section>
+
+<!-- 06 PROJECTIONS -->
+<section class="slide">
+  <div class="sec-hdr">
+    <div class="sec-num">06</div>
+    <div>
+      <div class="eyebrow">Revenue projections — Months 1–5</div>
+      <h2 class="title">Units expected to sell — <em>by family, by month.</em></h2>
+    </div>
+  </div>
+  <p class="lead" style="margin-bottom:22px;">Expected unit sales per SKU family across five months — Expected scenario. Unit counts are calibrated to match the revenue projections from the strategy plan. Prices are post-reprice as executed.</p>
+
+  <h4>Expected unit sales per family — monthly breakdown</h4>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr>
+        <th>SKU Family</th>
+        <th class="r">Price</th>
+        <th class="r">Mo 1<br/>units</th><th class="r">Mo 1<br/>revenue</th>
+        <th class="r">Mo 2<br/>units</th><th class="r">Mo 2<br/>revenue</th>
+        <th class="r">Mo 3<br/>units</th><th class="r">Mo 3<br/>revenue</th>
+        <th class="r">Mo 4<br/>units</th><th class="r">Mo 4<br/>revenue</th>
+        <th class="r">Mo 5<br/>units</th><th class="r">Mo 5<br/>revenue</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Glass Tip 150-pack</strong><br/><span style="font-size:11px;color:var(--muted);">8 SKUs · $120 · 62% margin</span></td>
+        <td class="r">$120.00</td>
+        <td class="r b">1</td><td class="r">$120</td>
+        <td class="r b">2</td><td class="r">$240</td>
+        <td class="r b">3</td><td class="r">$360</td>
+        <td class="r b">4</td><td class="r">$480</td>
+        <td class="r b">5</td><td class="r">$600</td>
+      </tr>
+      <tr class="alt">
+        <td><strong>Flavor Big Pack 900pk</strong><br/><span style="font-size:11px;color:var(--muted);">3 SKUs · $93.60 · 42% margin</span></td>
+        <td class="r">$93.60</td>
+        <td class="r b">1</td><td class="r">$94</td>
+        <td class="r b">2</td><td class="r">$187</td>
+        <td class="r b">3</td><td class="r">$281</td>
+        <td class="r b">4</td><td class="r">$374</td>
+        <td class="r b">5</td><td class="r">$468</td>
+      </tr>
+      <tr>
+        <td><strong>Flavor Big Pack 800pk</strong><br/><span style="font-size:11px;color:var(--muted);">3 SKUs · $83.20 · 41% margin</span></td>
+        <td class="r">$83.20</td>
+        <td class="r b">0</td><td class="r">—</td>
+        <td class="r b">1</td><td class="r">$83</td>
+        <td class="r b">2</td><td class="r">$166</td>
+        <td class="r b">3</td><td class="r">$250</td>
+        <td class="r b">4</td><td class="r">$333</td>
+      </tr>
+      <tr class="alt">
+        <td><strong>Unflavor Bulk Brown Hemp 900pk</strong><br/><span style="font-size:11px;color:var(--muted);">1 SKU · $99 (repriced from $162.90) · ~17% margin</span></td>
+        <td class="r">$99.00</td>
+        <td class="r b">0</td><td class="r">—</td>
+        <td class="r b">1</td><td class="r">$99</td>
+        <td class="r b">2</td><td class="r">$198</td>
+        <td class="r b">3</td><td class="r">$297</td>
+        <td class="r b">4</td><td class="r">$396</td>
+      </tr>
+      <tr>
+        <td><strong>Unflavor Bulk Brown Hemp 800pk</strong><br/><span style="font-size:11px;color:var(--muted);">2 SKUs · $89 (repriced from $144.80) · ~15% margin</span></td>
+        <td class="r">$89.00</td>
+        <td class="r b">0</td><td class="r">—</td>
+        <td class="r b">0</td><td class="r">—</td>
+        <td class="r b">1</td><td class="r">$89</td>
+        <td class="r b">2</td><td class="r">$178</td>
+        <td class="r b">3</td><td class="r">$267</td>
+      </tr>
+      <tr class="alt">
+        <td><strong>Unflavor Bulk standard ($72–$81)</strong><br/><span style="font-size:11px;color:var(--muted);">9 SKUs · avg $75 · 33–35% margin</span></td>
+        <td class="r">~$75</td>
+        <td class="r b">0</td><td class="r">—</td>
+        <td class="r b">1</td><td class="r">$75</td>
+        <td class="r b">2</td><td class="r">$150</td>
+        <td class="r b">3</td><td class="r">$225</td>
+        <td class="r b">4</td><td class="r">$300</td>
+      </tr>
+      <tr>
+        <td><strong>Unflavor 50pk Brown Hemp</strong><br/><span style="font-size:11px;color:var(--muted);">3 SKUs · $14.99 · 33–36% margin</span></td>
+        <td class="r">$14.99</td>
+        <td class="r b">8</td><td class="r">$120</td>
+        <td class="r b">20</td><td class="r">$300</td>
+        <td class="r b">45</td><td class="r">$675</td>
+        <td class="r b">75</td><td class="r">$1,124</td>
+        <td class="r b">110</td><td class="r">$1,649</td>
+      </tr>
+      <tr class="alt">
+        <td><strong>Unflavor 50pk standard</strong><br/><span style="font-size:11px;color:var(--muted);">9 SKUs · $11.99 · 30–33% margin</span></td>
+        <td class="r">$11.99</td>
+        <td class="r b">47</td><td class="r">$564</td>
+        <td class="r b">109</td><td class="r">$1,307</td>
+        <td class="r b">240</td><td class="r">$2,878</td>
+        <td class="r b">381</td><td class="r">$4,568</td>
+        <td class="r b">541</td><td class="r">$6,487</td>
+      </tr>
+      <tr class="sub">
+        <td><strong>TOTAL (Expected scenario)</strong></td>
+        <td></td>
+        <td class="r"><strong>57 units</strong></td><td class="r"><strong>$897</strong></td>
+        <td class="r"><strong>136 units</strong></td><td class="r"><strong>$2,291</strong></td>
+        <td class="r"><strong>298 units</strong></td><td class="r"><strong>$4,796</strong></td>
+        <td class="r"><strong>475 units</strong></td><td class="r"><strong>$7,496</strong></td>
+        <td class="r"><strong>676 units</strong></td><td class="r"><strong>$10,499</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:8px;">Gross revenue (price × units). Net revenue after COGS and Amazon fees is lower — shown in the P&L table below. Brown Hemp Bulk repriced to $99/$89 has thin margins (~15–17%) at the new price; Glass Tip and Flavor Bulk drive the profitable growth.</p>
+
+  <div class="rule" style="margin-top:24px;"></div>
+  <h4>Monthly revenue and P&L — three scenarios</h4>
+  <table style="margin-top:12px;">
+    <thead>
+      <tr>
+        <th style="width:6%;">Mo.</th>
+        <th>Key milestones</th>
+        <th class="r">Low</th><th class="r">Expected</th><th class="r">Stretch</th>
+        <th class="r">Spend</th><th class="r">Expected net P&L</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="b c">1</td>
+        <td>Vine enrolled. 2 creator posts live. No organic rank yet. First Bulk + Glass Tip sales from creator traffic.</td>
+        <td class="r">$400</td><td class="r b">$900</td><td class="r">$1,400</td>
+        <td class="r">$1,980</td><td class="r rd">−$1,080</td>
+      </tr>
+      <tr class="alt">
+        <td class="b c">2</td>
+        <td>~30 reviews live. CVR lifts from 2% to 3.5% on reviewed SKUs. First YouTube review drops. 50-pack indexed on long-tail.</td>
+        <td class="r">$1,200</td><td class="r b">$2,300</td><td class="r">$3,800</td>
+        <td class="r">$2,720</td><td class="r rd">−$420</td>
+      </tr>
+      <tr>
+        <td class="b c">3</td>
+        <td>~70 reviews. Creator content compounds. CVR toward 5% on bulk. S&amp;S at 10–20 recurring units/month.</td>
+        <td class="r">$2,800</td><td class="r b">$4,800</td><td class="r">$7,600</td>
+        <td class="r">$2,980</td><td class="r a">+$1,820</td>
+      </tr>
+      <tr class="alt">
+        <td class="b c">4</td>
+        <td>Long-tail organic indexing live. Brand Tailored email campaign. S&amp;S at 25–40 units/month recurring.</td>
+        <td class="r">$4,400</td><td class="r b">$7,500</td><td class="r">$11,200</td>
+        <td class="r">$3,250</td><td class="r g">+$4,250</td>
+      </tr>
+      <tr>
+        <td class="b c">5</td>
+        <td>S&amp;S recurring $800+/month. 50-pack volume building. Vine base complete — organic reviews now driving.</td>
+        <td class="r">$6,100</td><td class="r b">$10,500</td><td class="r">$15,400</td>
+        <td class="r">$3,550</td><td class="r g">+$6,950</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="g4" style="margin-top:20px;">
+    <div class="stat"><div class="label">Starting CVR</div><div class="val"><em>2–2.5%</em></div><div class="cap">Zero-review baseline</div></div>
+    <div class="stat"><div class="label">CVR at Month 5</div><div class="val"><em>6–8%</em></div><div class="cap">After Vine reviews compound</div></div>
+    <div class="stat"><div class="label">S&amp;S repeat rate Mo 5</div><div class="val"><em>8–10%</em></div><div class="cap">Consumable product</div></div>
+    <div class="stat"><div class="label">$30K–$50K target</div><div class="val"><em>Mo 9–12</em></div><div class="cap">Re-projected at Month 3</div></div>
+  </div>
+  <p class="fn">Net revenue = gross sales minus COGS and all Amazon fees. Marketing spend subtracted to show net P&L. Month 1–2 losses are solely the marketing budget before traffic and CVR build. Every SKU generates positive gross margin on every sale from Day 1. Re-forecast at end of Month 3 using actual session, CVR, and attribution data.</p>
+</section>
+
+<!-- 07 EXECUTION -->
+<section class="slide">
+  <div class="sec-hdr">
+    <div class="sec-num">07</div>
+    <div>
+      <div class="eyebrow">Execution calendar</div>
+      <h2 class="title">First 90 days — <em>week by week.</em></h2>
+    </div>
+  </div>
+  <div class="tl-block">
+    <div class="tl-item">
+      <div class="tw">Week 1</div>
+      <ul style="font-size:13.5px;padding-left:18px;line-height:1.95;">
+        <li>Enroll Flavor Big Pack + Unflavor Big Pack in Vine — 30 units each ($400)</li>
+        <li>Launch 10% coupon stack on 12 priority SKUs</li>
+        <li>Set up Amazon Attribution links for all external destinations</li>
+        <li>Send first 25 nano-creator outreach DMs</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tw">Week 2</div>
+      <ul style="font-size:13.5px;padding-left:18px;line-height:1.95;">
+        <li>2–3 nano creator posts live — tagged with Attribution links</li>
+        <li>Cone Size Guide page published on theconesfactory.com</li>
+        <li>Email capture pop-up live with 15% coupon</li>
+        <li>Outreach to 5 YouTube mid-tier reviewers — ship product</li>
+        <li>Request-a-Review automation active on all orders</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tw">Weeks 3–4</div>
+      <ul style="font-size:13.5px;padding-left:18px;line-height:1.95;">
+        <li>Vine reviews start landing (~5–10 per parent)</li>
+        <li>First YouTube long-form review booked and product shipped</li>
+        <li>Reddit Cone Size Guide resource submitted where contextually relevant</li>
+        <li>Prime Exclusive Discount layer on best-performing SKUs</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tw">Weeks 5–8 (Month 2)</div>
+      <ul style="font-size:13.5px;padding-left:18px;line-height:1.95;">
+        <li>First YouTube review video live — track via Attribution</li>
+        <li>5–8 Instagram micro posts live</li>
+        <li>Pinterest boards live — 5 pins/week, all Attribution-tagged</li>
+        <li>4–6 SEO blog articles published on theconesfactory.com</li>
+      </ul>
+    </div>
+    <div class="tl-item" style="margin-bottom:0;">
+      <div class="tw">Weeks 9–13 (Month 3 checkpoint)</div>
+      <ul style="font-size:13.5px;padding-left:18px;line-height:1.95;">
+        <li>Brand Tailored Promotions audience ready — first email sent</li>
+        <li>Second YouTube review live</li>
+        <li>10–15 creator partnerships running concurrently</li>
+        <li>Apply for Lightning Deal slot</li>
+        <li><strong>Re-forecast:</strong> replace all projection assumptions with actual data — sessions, CVR, channel attribution. Scale creator budget if Expected scenario tracking.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 08 REPORTING -->
+<section class="slide">
+  <div class="sec-hdr">
+    <div class="sec-num">08</div>
+    <div>
+      <div class="eyebrow">Reporting</div>
+      <h2 class="title">What gets reported — <em>every week.</em></h2>
+    </div>
+  </div>
+  <div class="g2">
+    <div>
+      <h4>Weekly dashboard — every Monday</h4>
+      <div class="rule"></div>
+      <ul style="font-size:13.5px;padding-left:18px;line-height:2.1;">
+        <li>Sessions per SKU and per parent</li>
+        <li>Click-through rate from search</li>
+        <li>Conversion rate per listing</li>
+        <li>Review velocity — Vine and organic separately</li>
+        <li>Organic rank for 25 target keywords</li>
+        <li>Brand Referral Bonus earned</li>
+        <li>Attributed sales by external channel</li>
+        <li>Account health metrics</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Monthly board summary — first business day</h4>
+      <div class="rule"></div>
+      <ul style="font-size:13.5px;padding-left:18px;line-height:2.1;">
+        <li>Revenue vs projection — Low / Expected / Stretch</li>
+        <li>Channel ROI — creator spend vs attributed sales out</li>
+        <li>Which creators / SKUs / keywords are working</li>
+        <li>Which are not — and the adjustment</li>
+        <li>Cumulative review count per parent</li>
+        <li>Full cash position — spend vs budget</li>
+        <li>Risks flagged plainly</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="slide" style="padding-top:64px;">
+  <div class="ornament"><div class="line"></div><span>· · ·</span><div class="line"></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);">
+    <div>
+      <div style="font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Prepared by</div>
+      <div style="font-size:14px;font-weight:600;">AMZ One Step Ltd.</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">For</div>
+      <div style="font-size:14px;font-weight:600;">The Cones Factory · June 2026</div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
